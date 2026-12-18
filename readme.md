@@ -1,18 +1,13 @@
 # Physics Informed Neural Network for pollutant-atmospheric modelling
 
-This is the Master's project for understanding, modelling and predicting air pollution in Delhi using a Physics Informed Neural Network.
-Baseline - LSTM, Transformer.
+This is our Master's project for understanding, modelling and predicting air pollution in Delhi using a Physics Informed Neural Network.
+Baseline - LSTM, Transformer models
 
-## Project contents
-
-- `data/bronze/` and `data/silver/` - raw and processed datasets. Some large datasets are tracked with DVC pointer files (`*.csv.dvc`).
-- `src/data/` - scripts to retrieve Open-Meteo air-quality and weather data and to merge station air and weather data.
-- `src/featengg/feature_engineering.py` - derives cyclical time, wind, domain, lag, and rolling-window features for the PM2.5 dataset.
-- `src/eda/` - exploratory analyses and generated summaries/plots in `results/`.
-- `src/models/` - LSTM, Transformer, and physics-informed neural network (PINN) experiments.
-- `utils/tune_lstm.py` - Optuna hyperparameter tuning for the LSTM.
-- `params.yaml` - model and training configuration.
-- `dvc.yaml` - DVC stage definition for the PINN cross-validation experiment.
+Current Status Update:
+This is an ongoing project and as of 18/12, the following components are completed:
+1. LSTM baseline
+2. Transformer baseline
+3. Basic PINN
 
 ## Setup
 
@@ -30,6 +25,8 @@ python -m pip install -r requirements.txt
 PyTorch can require a platform-specific install to enable GPU support; use the appropriate PyTorch installation for your system if needed.
 
 ## Data
+
+Note: Currently not using DVC. Please email amodahegde@gmail.com or run the data retrieval script for the data.
 
 The checked-in `data/` directory contains the inputs used during development. DVC-managed files may need to be fetched from the configured remote:
 
@@ -63,4 +60,19 @@ The PINN's DVC stage is declared in `dvc.yaml`; run it with `dvc repro` after it
 
 Edit `params.yaml` to change data paths, lookback windows, model dimensions, training settings, and MLflow experiment names. Training scripts save model/scaler artifacts under `models/` as configured. EDA outputs are written to `results/`; MLflow tracking data is stored locally by default.
 
-The scripts are research/experimentation code and are not yet packaged as a command-line application. Review input paths and dataset columns before launching a run.
+## Results
+
+### LSTM
+| Metric | Value | Models |
+| :--- | :--- | :--- |
+| mean_cv_loss | 0.001146 | model |
+| mean_cv_rmse | 10.738961 | model |
+| mean_cv_mae | 7.162524 | model |
+| test_rmse | 10.669515 | model |
+| test_mae | 6.950355 | model |
+### Transformer
+| Metric | Value | Models |
+| :--- | :--- | :--- |
+| train_loss | 0.001119 | model |
+| test_rmse | 10.874194 | model |
+| test_mae | 6.766656 | model
